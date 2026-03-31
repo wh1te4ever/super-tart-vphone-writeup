@@ -4,29 +4,6 @@ import Virtualization
 import Cocoa
 import VirtualizationPrivate
 
-// class ScreenSharingVNC: VNC {
-//   let vmConfig: VMConfig
-
-//   init(vmConfig: VMConfig) {
-//     self.vmConfig = vmConfig
-//   }
-
-//   func waitForURL(netBridged: Bool) async throws -> URL {
-//     let vmMACAddress = MACAddress(fromString: vmConfig.macAddress.string)!
-//     let ip = try await IP.resolveIP(vmMACAddress, resolutionStrategy: netBridged ? .arp : .dhcp, secondsToWait: 60)
-
-//     if let ip = ip {
-//       return URL(string: "vnc://\(ip)")!
-//     }
-
-//     throw IPNotFound()
-//   }
-
-//   func stop() throws {
-//     // nothing to do
-//   }
-// }
-
 enum TouchPhase: Int {
     case begin = 0      // UITouchPhase.began
     case moving = 1     // UITouchPhase.moved
@@ -400,62 +377,6 @@ class VirtualMachineView: VZVirtualMachineView {
             return 0 // VMViewEdge.none
         }
     }
-
-
-
-
-    
-    // override func mouseDown(with event: NSEvent) {
-    //     print("Mouse Down at: \(event.locationInWindow)")
-
-    //     let point: NSPoint = self.convert(event.locationInWindow, to:nil)
-
-    //     let touch = Dynamic._VZTouch(view: self.virtualMachine, index: 0, phase: TouchPhase.begin, location: point, swipeAim: 0.0, timestamp: event.timestamp).asObject
-    //     let touchEvent = Dynamic._VZMultiTouchEvent(touches: [touch]).asObject
-
-    //     let multiTouchDevices: NSArray = Dynamic(self.virtualMachine)._multiTouchDevices.asArray!
-
-    //     if (multiTouchDevices.count as Int > 0) {
-    //         print("multiTouchDevices.count: \(multiTouchDevices.count as Int)") // 1 (expected)
-    //         let multiTouchDevice = multiTouchDevices.object(at: 0)
-    //         Dynamic(multiTouchDevice).sendMultiTouchEvents([touchEvent] as NSArray)
-    //         print("Sent multi-touch event")
-    //     }
-    // }
-
-    // override func mouseDragged(with event: NSEvent) {
-    //     let point: NSPoint = self.convert(event.locationInWindow, to: nil)
-    //     print("Mouse drag at: (\(point.x), \(point.y))")
-
-    //     let touch = Dynamic._VZTouch(view: self.virtualMachine, index: 0, phase: TouchPhase.moving, location: point, swipeAim: 0.0, timestamp: event.timestamp).asObject
-    //     let touchEvent = Dynamic._VZMultiTouchEvent(touches: [touch]).asObject
-
-    //     let multiTouchDevices: NSArray = Dynamic(self.virtualMachine)._multiTouchDevices.asArray!
-
-    //     if (multiTouchDevices.count as Int > 0) {
-    //         print("multiTouchDevices.count: \(multiTouchDevices.count as Int)") // 1 (expected)
-    //         let multiTouchDevice = multiTouchDevices.object(at: 0)
-    //         Dynamic(multiTouchDevice).sendMultiTouchEvents([touchEvent] as NSArray)
-    //         print("Sent multi-touch event")
-    //     }
-    // }
-
-    // override func mouseUp(with event: NSEvent) {
-    //     let point: NSPoint = self.convert(event.locationInWindow, to: nil)
-    //     print("Mouse up at: (\(point.x), \(point.y))")
-
-    //     let touch = Dynamic._VZTouch(view: self.virtualMachine, index: 0, phase: TouchPhase.end, location: point, swipeAim: 0.0, timestamp: event.timestamp).asObject
-    //     let touchEvent = Dynamic._VZMultiTouchEvent(touches: [touch]).asObject
-
-    //     let multiTouchDevices: NSArray = Dynamic(self.virtualMachine)._multiTouchDevices.asArray!
-
-    //     if (multiTouchDevices.count as Int > 0) {
-    //         print("multiTouchDevices.count: \(multiTouchDevices.count as Int)") // 1 (expected)
-    //         let multiTouchDevice = multiTouchDevices.object(at: 0)
-    //         Dynamic(multiTouchDevice).sendMultiTouchEvents([touchEvent] as NSArray)
-    //         print("Sent multi-touch event")
-    //     }
-    // }
 }
 
 class ScreenSharingVNC: VNC {
@@ -516,11 +437,9 @@ class ScreenSharingVNC: VNC {
             view.capturesSystemKeys = true
             vmView = view
         }
-        
+
         let pixelWidth: CGFloat = 1179
         let pixelHeight: CGFloat = 2556
-        let scale: CGFloat = 3.0 
-
         let windowSize = NSSize(width: pixelWidth, height: pixelHeight)
 
         let window = NSWindow(
